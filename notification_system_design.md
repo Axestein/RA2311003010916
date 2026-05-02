@@ -1,54 +1,98 @@
+#  Notification System Design
 
-```markdown
-# Notification System Design
+## API Endpoint
 
-## Stage 1 - API Endpoints
+```http
+GET /api/notifications/top/:n
+```
 
-GET /api/notifications/top/:n - Get top N priority notifications
+**Response**
 
-Response:
+```json
 {
   "success": true,
   "count": 10,
   "notifications": [...]
 }
+```
 
-## Stage 2 - Database
+---
 
-PostgreSQL
+## Database Design
 
-Table: notifications
-- id (UUID)
-- student_id (bigint)
-- type (enum: Placement, Result, Event)
-- message (text)
-- is_read (boolean)
-- created_at (timestamp)
+**Database:** PostgreSQL
 
-## Stage 3 - Query Optimization
+**Table:** `notifications`
 
-Original: SELECT * WHERE studentID=1042 AND isRead=false ORDER BY createdAt DESC
+* `id` (UUID)
+* `student_id` (bigint)
+* `type` (enum: Placement, Result, Event)
+* `message` (text)
+* `is_read` (boolean)
+* `created_at` (timestamp)
 
-Problem: No composite index
+---
 
-Fix: CREATE INDEX idx_student_read_date ON notifications(student_id, is_read, created_at DESC)
+## Query Optimization
 
-## Stage 4 - Performance
+**Problem Query**
 
-- Redis cache for unread counts
-- Pagination (limit 20)
-- Read replicas for scaling
+```sql
+SELECT * 
+FROM notifications 
+WHERE student_id = 1042 
+  AND is_read = false 
+ORDER BY created_at DESC;
+```
 
-## Stage 5 - Reliable Notifications
+**Fix (Composite Index)**
 
-Problems: No retry, synchronous, no transaction
+```sql
+CREATE INDEX idx_student_read_date 
+ON notifications(student_id, is_read, created_at DESC);
+```
 
-Solution: Save to DB first, then async queue with exponential backoff retry
+---
 
-## Stage 6 - Priority Inbox
+## Performance Improvements
 
-Formula: (Type Weight × 10) + (Recency × 5)
+* Redis caching for unread counts
+* Pagination (`limit 20`)
+* Read replicas for scaling
 
-Weights: Placement=3, Result=2, Event=1
+---
 
-Maintain top 10 using min-heap. O(log n) per insertion.
+## Reliable Notifications
+
+**Issues**
+
+* No retry mechanism
+* Synchronous processing
+* No transaction safety
+
+**Solution**
+
+* Save to DB first
+* Use async queue
+* Add exponential backoff retries
+
+---
+
+## Priority Inbox
+
+**Scoring Formula**
+
+```
+(Type Weight × 10) + (Recency × 5)
+```
+
+**Weights**
+
+* Placement = 3
+* Result = 2
+* Event = 1
+
+**Implementation**
+
+* Maintain Top N using **Min-Heap**
+* Time Complexity: `O(log n)` per insertion

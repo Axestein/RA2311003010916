@@ -1,49 +1,78 @@
-# Vehicle Maintenance Scheduler & Notification System
+# Vehicle Maintenance Scheduler 
 
 ## Setup
 
 ```bash
 npm install axios
-Run Vehicle Scheduler
-bash
+```
+
+---
+
+## Run the Apps
+
+### 1. Vehicle Scheduler
+
+```bash
 cd vehicleMaintenceScheduler
 node index.js
-Run Priority Notifications
-bash
+```
+
+### 2. Priority Notifications
+
+```bash
 cd notification_app_be
 node priority.js
-Run Notification API Server
-bash
+```
+
+### 3. Notification API Server
+
+```bash
 cd notification_app_be
 node server.js
-# Then visit http://localhost:3000/api/notifications/top/10
-Results
-Depot 2 (135 hours)
-Max Impact: 203
+```
 
-Tasks: 29
+Open in browser:
 
-Hours used: 135
+```
+http://localhost:3000/api/notifications/top/10
+```
 
-Depot 3 (188 hours)
-Max Impact: 222
+---
 
-Tasks: 37
+## Results
 
-Hours used: 185
+**Depot 2**
 
-Total Impact: 425
+* Tasks: 29
+* Hours Used: 135
+* Max Impact: 203
 
-Screenshots
-[Screenshot 1: Vehicle scheduler output]
-[Screenshot 2: Top 10 priority notifications]
-[Screenshot 3: API response]
+**Depot 3**
 
-Tech Stack
-Node.js
+* Tasks: 37
+* Hours Used: 185
+* Max Impact: 222
 
-Express
+**Total Impact:** 425
 
-Axios
+---
 
-Dynamic Programming (0/1 Knapsack)
+## Screenshots
+
+### Vehicle Scheduler Output
+
+![Vehicle Scheduler](https://github.com/user-attachments/assets/3948cf67-e0b1-44b7-8315-79fb4b7bf81f)
+
+### Top 10 Priority Notifications
+
+![Notifications 1](https://github.com/user-attachments/assets/2b40cc65-cf53-44e2-b676-a14981a97433)
+![Notifications 2](https://github.com/user-attachments/assets/d33dec47-1b6d-4c25-ab4f-fd809c3c83cd)
+
+---
+
+## 🛠️ Tech Stack
+
+* Node.js
+* Express
+* Axios
+* Dynamic Programming (0/1 Knapsack)

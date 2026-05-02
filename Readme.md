@@ -68,9 +68,12 @@ http://localhost:3000/api/notifications/top/10
 ![Notifications 1](https://github.com/user-attachments/assets/2b40cc65-cf53-44e2-b676-a14981a97433)
 ![Notifications 2](https://github.com/user-attachments/assets/d33dec47-1b6d-4c25-ab4f-fd809c3c83cd)
 
+### crediantials
+<img width="1304" height="488" alt="image" src="https://github.com/user-attachments/assets/8d33d1be-d4f8-4b78-8cd8-89129e51037e" />
+
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 * Node.js
 * Express

@@ -1,0 +1,15 @@
+{
+  "name": "logging-middleware",
+  "version": "1.0.0",
+  "description": "Reusable logging middleware for Affordmed evaluation",
+  "main": "logger.js",
+  "scripts": {
+    "register": "node register.js",
+    "test": "node test-logger.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  },
+  "keywords": ["logging", "middleware", "affordmed"],
+  "license": "ISC"
+}
